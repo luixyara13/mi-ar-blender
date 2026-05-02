@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Mi AR con Blender</title>
+    <!-- Cargar A-Frame y AR.js -->
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+<body style="margin: 0; overflow: hidden;">
+    <!-- Escena AR que usa la cámara -->
+    <a-scene embedded arjs="detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
+        
+        <!-- Marcador tipo barcode con valor 5 -->
+        <a-marker type="barcode" value="5">
+            <!-- Tu modelo 3D de Blender -->
+            <!-- ⚠️ CAMBIA "mi_modelo.glb" por el NOMBRE REAL de tu archivo -->
+            <a-entity 
+                gltf-model="url(mi_modelo.glb)" 
+                scale="0.5 0.5 0.5"
+                position="0 0 0">
+            </a-entity>
+        </a-marker>
+        
+        <!-- Cámara fija para AR -->
+        <a-entity camera></a-entity>
+    </a-scene>
+</body>
+</html>
